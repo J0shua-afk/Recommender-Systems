@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "movie-recommender"
+version = "0.1.0"
+description = "Three simple movie recommenders compared on MovieLens data"
+requires-python = ">=3.13"
+dependencies = ["pandas", "numpy", "scikit-learn", "matplotlib"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+# named explicitly, or setuptools trips over data/ and results/
+[tool.setuptools]
+packages = ["recommender"]
+
+[tool.ruff]
+line-length = 100
