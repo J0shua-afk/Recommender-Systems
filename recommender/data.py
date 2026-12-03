@@ -37,3 +37,10 @@ def load_movies() -> pd.DataFrame:
     """Titles and genres of the catalogue movies."""
     movies = read_table("movies.csv")
     return movies[movies["movieId"].isin(load_ratings()["movieId"])]
+
+
+def split_by_user(ratings: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Split into train and test, hiding a random share of each user's ratings."""
+    test = ratings.groupby("userId").sample(frac=config.TEST_FRACTION, random_state=config.SEED)
+    # sample keeps the row labels, so whatever is left over is train
+    return ratings.drop(test.index), test
