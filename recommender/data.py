@@ -44,3 +44,21 @@ def split_by_user(ratings: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     test = ratings.groupby("userId").sample(frac=config.TEST_FRACTION, random_state=config.SEED)
     # sample keeps the row labels, so whatever is left over is train
     return ratings.drop(test.index), test
+
+
+def print_summary() -> None:
+    all_ratings = read_table("ratings.csv")
+    all_movies = read_table("movies.csv")
+    ratings = load_ratings()
+    movies = load_movies()
+    train, test = split_by_user(ratings)
+
+    for label, r, m in [("Before", all_ratings, all_movies), ("After", ratings, movies)]:
+        users = r["userId"].nunique()
+        print(f"{label} the filter: {len(r):,} ratings, {users:,} users, {len(m):,} movies")
+    print(f"Liked: {ratings['liked'].mean():.1%} of the ratings left")
+    print(f"Split: {len(train):,} train, {len(test):,} test")
+
+
+if __name__ == "__main__":
+    print_summary()
